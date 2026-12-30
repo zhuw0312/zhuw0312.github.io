@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="冻骑驴，12 年 Linux 与系统运维经验，近 5 年专注国内外游戏业务多云交付、大规模监控接入与 AI 辅助运维自动化实践。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://zhuw0312.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://zhuw0312.github.io/">
+  <meta property="og:title" content="冻骑驴 · 运维工程师 | AI 自动化实践">
+  <meta property="og:description" content="冻骑驴，12 年 Linux 与系统运维经验，近 5 年专注国内外游戏业务多云交付、大规模监控接入与 AI 辅助运维自动化实践。">
+  <meta property="og:image" content="https://zhuw0312.github.io/images/ops-headshot-ghibli.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="冻骑驴 · 运维工程师 | AI 自动化实践">
+  <meta name="twitter:description" content="12 年 Linux 与系统运维经验，近 5 年专注国内外游戏业务多云交付、大规模监控接入与 AI 辅助运维自动化实践。">
+  <meta name="twitter:image" content="https://zhuw0312.github.io/images/ops-headshot-ghibli.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111317'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23315b93' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='32' fill='%23a9c7f1'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
+  <title>冻骑驴 · 运维工程师 | AI 自动化实践</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "冻骑驴",
+      "jobTitle": "运维工程师 / AI 应用与工作流自动化",
+      "email": "mailto:zhuw0312@163.com",
+      "url": "https://zhuw0312.github.io/",
+      "image": "https://zhuw0312.github.io/images/ops-headshot-ghibli.jpg",
+      "description": "12 年 Linux 与系统运维经验，近 5 年专注国内外游戏业务多云交付、大规模监控接入、AI 服务部署运维与 AI 辅助自动化实践。",
+      "sameAs": [
+        "https://x.com/Truman511",
+        "https://www.xiaohongshu.com/user/profile/5754ecb55e87e76cda93908a",
+        "https://www.douyin.com/user/MS4wLjABAAAArCPVlgDBf85-q7vwOHCP_VqxrN6hlAm3ehcR6ejhlRAbiWwWROT0EcCZYOJ_ObtX"
+      ]
+    }
+  </script>
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  <script type="module" crossorigin src="/assets/index-BQG9ENRi.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DbhZ_j-i.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-glow ambient-glow-1"></div>
+    <div class="ambient-glow ambient-glow-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+  <canvas id="ambiance-canvas" class="ambiance-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="冻骑驴，返回顶部" title="冻骑驴">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36"></path>
+          </svg>
+        </span>
+        <span class="brand-name">冻骑驴</span>
+      </a>
+      <nav aria-label="主导航">
+        <div class="nav-pill" id="nav-pill">
+          <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+          <a href="#about">关于</a>
+          <a href="#projects">案例</a>
+          <a href="#skills">技能</a>
+          <a href="#experience">经历</a>
+          <a href="#contact">联系</a>
+        </div>
+        <div class="header-controls">
+          <div class="ambiance-picker" id="ambiance-picker">
+            <button
+              id="ambiance-btn"
+              class="ambiance-btn"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="ambiance-menu"
+              aria-label="切换季节与节日氛围"
+              title="切换季节与节日氛围"
+            >
+              <span class="ambiance-icon" id="ambiance-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"></path></svg>
+              </span>
+              <span class="ambiance-label" id="ambiance-label">冬雪</span>
+            </button>
+            <div class="ambiance-menu" id="ambiance-menu" role="menu" aria-label="季节与节日氛围">
+              <button type="button" role="menuitemradio" data-season="auto" aria-checked="true">
+                <span class="menu-emoji" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"></path></svg></span>
+                <span>跟随节令</span>
+                <small id="auto-season-hint">当前冬雪</small>
+              </button>
+              <div class="menu-divider" role="separator"></div>
+              <button type="button" role="menuitemradio" data-season="winter" aria-checked="false">
+                <span class="menu-emoji" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"></path></svg></span>
+                <span>冬季飞雪</span>
+              </button>
+              <button type="button" role="menuitemradio" data-season="autumn" aria-checked="false">
+                <span class="menu-emoji" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg></span>
+                <span>秋季落叶</span>
+              </button>
+              <button type="button" role="menuitemradio" data-season="spring" aria-checked="false">
+                <span class="menu-emoji" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"></circle><path d="M12 4.5a3 3 0 1 1 3 3M19.5 12a3 3 0 1 1-3 3M12 19.5a3 3 0 1 1-3-3M4.5 12a3 3 0 1 1 3-3"></path></svg></span>
+                <span>春日落樱</span>
+              </button>
+              <button type="button" role="menuitemradio" data-season="summer" aria-checked="false">
+                <span class="menu-emoji" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path></svg></span>
+                <span>夏夜流萤</span>
+              </button>
+              <button type="button" role="menuitemradio" data-season="festival" aria-checked="false">
+                <span class="menu-emoji" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M8 7h8l1.5 5.5A5.5 5.5 0 0 1 12 18a5.5 5.5 0 0 1-5.5-5.5zM10 18v3M14 18v3"></path></svg></span>
+                <span>佳节星火</span>
+              </button>
+              <div class="menu-divider" role="separator"></div>
+              <button type="button" role="menuitemradio" data-season="off" aria-checked="false">
+                <span class="menu-emoji" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle></svg></span>
+                <span>关闭飘落</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch to English" title="Switch to English">EN</button>
+
+          <button id="theme" type="button" aria-label="切换深浅主题" title="切换深浅主题" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-main">
+        <div class="hero-content">
+          <div class="status-pill hero-enter" style="--d:0ms">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>多云与游戏业务运维 · AI 工程与自动化实践 · 苏州</span>
+          </div>
+          <h1 id="hero-title" class="hero-enter" style="--d:70ms">
+            你好，我是 <span class="hero-name">冻骑驴。</span>
+          </h1>
+          <p class="hero-subtitle hero-enter" style="--d:110ms">运维工程师（多云与游戏业务运维 / AI 辅助自动化）</p>
+          <div class="hero-copy hero-enter" style="--d:150ms">
+            <p class="hero-statement">用<span class="text-accent">扎实的多云运维</span>守住交付底线，用<span class="text-accent-warm">AI 提效、扩展能力边界</span>并放大个人创意。</p>
+            <p class="hero-description">
+              12 年 Linux 与系统运维经验，近 5 年深耕国内外游戏业务多云运维。<br>
+              我相信 AI 不仅是提效工具，更是扩展个人能力边界、把想法加速落地的杠杆——<br>
+              从一线自动化脚本、自研 RCA/AIOps 运维平台，到多模态视觉创作持续实践。
+            </p>
+            <div class="hero-actions hero-enter" style="--d:210ms">
+              <a class="btn-primary" href="#projects" data-magnetic>
+                <span>查看核心案例</span>
+                <span class="arrow-down" aria-hidden="true">↓</span>
+              </a>
+              <button type="button" id="print-resume-btn" class="btn-ghost" data-print-resume data-magnetic>
+                <span>打印 / 导出简介</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+              </button>
+              <a class="btn-ghost" href="#contact" data-magnetic>
+                <span>联系我</span>
+                <span class="arrow-diag" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual hero-enter" style="--d:160ms">
+          <div class="sculpture" id="hero-sculpture" role="button" tabindex="0" aria-label="在路上动态徽章，点击触发光波脉冲">
+            <div class="sculpture-aura" aria-hidden="true"></div>
+            <div class="sculpture-pulse pulse-1" aria-hidden="true"></div>
+            <div class="sculpture-pulse pulse-2" aria-hidden="true"></div>
+            <div class="sculpture-ring ring-outer" aria-hidden="true"></div>
+            <div class="sculpture-ring ring-sweep" aria-hidden="true"></div>
+            <div class="sculpture-ring ring-sweep-2" aria-hidden="true"></div>
+            <div class="sculpture-ring ring-mid" aria-hidden="true"></div>
+            <div class="sculpture-ellipse" aria-hidden="true">
+              <span class="ellipse-spark"></span>
+            </div>
+            <div class="sculpture-orbit orbit-a" aria-hidden="true">
+              <span class="orbit-satellite"></span>
+            </div>
+            <div class="sculpture-orbit orbit-b" aria-hidden="true">
+              <span class="orbit-satellite sat-secondary"></span>
+            </div>
+            <div class="sculpture-orbit orbit-c" aria-hidden="true">
+              <span class="orbit-satellite sat-tertiary"></span>
+            </div>
+            <div class="sculpture-core" data-parallax="24">
+              <span class="core-kicker">ON THE ROAD</span>
+              <span class="core-label">在路上</span>
+            </div>
+            <div class="sculpture-chip chip-top" data-parallax="34" aria-hidden="true">MULTI-CLOUD · OPS</div>
+            <div class="sculpture-chip chip-bottom" data-parallax="-28" aria-hidden="true">AI-ASSISTED · OPS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-directions">
+        <div class="bento-card direction-item hero-enter" style="--d:260ms" data-spotlight data-tilt>
+          <div class="card-kicker">
+            <span>01 / EXPERIENCE</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+              <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+              <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+              <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+            </svg>
+          </div>
+          <strong>12 年运维 · 5 年+游戏业务</strong>
+          <p>机房、大数据、云平台到国内外游戏全链路交付</p>
+        </div>
+
+        <div class="bento-card direction-item hero-enter" style="--d:330ms" data-spotlight data-tilt>
+          <div class="card-kicker">
+            <span>02 / SCALE</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <strong>单批 411 台监控 · 575 台资源清理</strong>
+          <p>大规模主机纳管与合服后资源退订/复用</p>
+        </div>
+
+        <div class="bento-card direction-item hero-enter" style="--d:400ms" data-spotlight data-tilt>
+          <div class="card-kicker">
+            <span>03 / AI ENGINEERING</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </div>
+          <strong>自研 RCA 定位台 &amp; AIOps 控制台</strong>
+          <p>Python / FastAPI、Go、LLM 辅助分析与受控自动化部署</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <div class="section-header" data-reveal>
+        <div class="section-label">01 / ABOUT</div>
+        <h2 id="about-title">关于与<span class="text-accent">核心能力</span></h2>
+      </div>
+
+      <div class="about-intro" data-stagger>
+        <figure class="bento-card profile-picture" data-stagger-item data-spotlight data-tilt>
+          <div class="profile-frame">
+            <img
+              src="/images/ops-headshot-ghibli.jpg"
+              alt="冻骑驴的吉卜力风格职业插画头像"
+              width="1254"
+              height="1254"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <figcaption>职业插画头像 · AI 生成</figcaption>
+        </figure>
+
+        <div class="bento-card about-summary" data-stagger-item data-spotlight>
+          <div class="about-identity">
+            <p class="about-name">冻骑驴</p>
+            <p class="about-role">运维工程师 · 多云游戏运维 / AI 运维提效实践</p>
+          </div>
+          <p class="about-lead">关注<span class="text-accent">交付确定性与资源效率</span>，更看重用<span class="text-accent-warm">AI 提效、扩展能力边界，放大个人的创意与想法</span>。</p>
+          <p class="about-bio">具备 12 年 Linux 及系统运维一线经验，从物理机房与 HPC 刀片集群起步，演进至大数据平台、公有云架构及国内外游戏业务全链路运维。近 5 年专注多云交付、开合服资源回收复用与大规模监控接入，同时在日常工作中持续探索 AI 辅助脚本编写、批量配置、排障及 AI 服务部署维护。</p>
+          <div class="about-tags" aria-label="核心标签">
+            <span>AI 辅助运维</span>
+            <span>AI 服务部署维护</span>
+            <span>游戏业务运维</span>
+            <span>多云资源管理</span>
+            <span>监控与批量接入</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-details" data-stagger>
+        <article class="bento-card detail-card" data-stagger-item data-spotlight data-tilt>
+          <div class="about-topic">01 / DELIVERY</div>
+          <h3>多云与海外交付</h3>
+          <p>熟悉火山引擎 / 火山国际（BytePlus）、华为云、腾讯云、阿里云等主流云平台的资源开通与网络配置，支撑东南亚、欧美、港台等海外游戏环境落地。</p>
+          <p>涵盖 DNS、负载均衡、SSL、热更新 CDN、对象存储权限，以及 Nginx、Nacos、ZooKeeper、Redis、ES 等核心组件部署与发布链路联调验证。</p>
+        </article>
+
+        <article class="bento-card detail-card" data-stagger-item data-spotlight data-tilt>
+          <div class="about-topic">02 / OPERATIONS</div>
+          <h3>监控与资源治理</h3>
+          <p>面向海量区服与中间件节点，落地 Zabbix、JumpServer 堡垒机、VictoriaMetrics、Prometheus 与 Grafana 的批量纳管和端口/指标可视化。</p>
+          <p>围绕游戏开合服与停运周期，规范执行应用卸载、资产台账同步、闲置云主机退订及待用资源池复用，兼顾业务稳定与云成本可控。</p>
+        </article>
+
+        <article class="bento-card detail-card" data-stagger-item data-spotlight data-tilt>
+          <div class="about-topic">03 / AI THINKING &amp; PRACTICE</div>
+          <h3>AI 提效、扩界与创意放大</h3>
+          <p>在我的实践里，AI 有三层价值：先是提效，用脚本与 Agent 消除重复运维；其次是扩展能力边界，让我从一线运维跨界独立交付 RCA 故障定位工作台（Python/FastAPI）与 AIOps 受控部署控制台（Go + Chrome 扩展）。</p>
+          <p>更重要的是放大个人的创意与想法——无论是把一线痛点做成实用工具，还是探索 AI 多模态视觉与自动化工作流，让好点子不再受限于单一岗位技能，更快变成可见、可用的作品。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects-section" aria-labelledby="projects-title">
+      <div class="section-top" data-reveal>
+        <div>
+          <div class="section-label">02 / PROJECTS</div>
+          <h2 id="projects-title">代表性<span class="text-accent">工程案例</span></h2>
+        </div>
+        <span class="tenure-pill">实操交付 · 严格脱敏</span>
+      </div>
+
+      <div class="case-grid" data-stagger>
+        <article class="bento-card case-card case-card--featured" data-stagger-item data-spotlight data-tilt>
+          <div class="case-head">
+            <span class="case-index">01 / AI-ASSISTED RCA</span>
+            <span class="case-badge">AI 应用与定位平台</span>
+          </div>
+          <h3>RCA 故障定位工作台（Python / FastAPI）</h3>
+          <p class="case-desc">面向 Linux 生产环境的纯只读观测与故障定位平台。零云 SDK 纯 httpx + HMAC-SHA256 对接云资源与监控 API，集成自建 ES 8.2.3 多节点轮询故障转移与项目前缀强隔离；采用“规则证据先行 + LLM 辅助复核”机制，提供交互式业务拓扑、SVG 趋势折线与异常堆栈聚类。</p>
+          <div class="case-flow" aria-label="核心工作流">
+            <span>多源只读采集</span>
+            <i>→</i>
+            <span>规则证据聚类</span>
+            <i>→</i>
+            <span>LLM 辅助复核</span>
+            <i>→</i>
+            <span>拓扑与堆栈定位</span>
+          </div>
+          <div class="case-metric">
+            <span class="metric-label">实测成果</span>
+            <strong>完成 Linux 生产部署与 systemd 权限加固（0600 凭据隔离），实现只读安全闭环</strong>
+          </div>
+          <div class="case-stack" aria-label="涉及技术栈">
+            <span>Python 3.11 / FastAPI</span>
+            <span>httpx / HMAC-SHA256</span>
+            <span>ES 8.2.3 / 规则 + LLM</span>
+            <span>原生前端 / SVG 拓扑</span>
+          </div>
+        </article>
+
+        <article class="bento-card case-card case-card--featured" data-stagger-item data-spotlight data-tilt>
+          <div class="case-head">
+            <span class="case-index">02 / AIOPS PLATFORM</span>
+            <span class="case-badge">受控自动化控制台</span>
+          </div>
+          <h3>AIOps 自动化部署控制台（Go + Chrome 扩展）</h3>
+          <p class="case-desc">面向堡垒机体系的 Linux 受控自动化部署平台。通过 JumpServer API 校验授权资产，经自研 Web Terminal / WebSocket 执行中间件与 Kafka 预检、部署、配置模板校验及 Consul 端口批量注册；配套 Chrome 扩展安全同步会话、SSE 任务实时流、失败节点重试与脱敏审计流水。</p>
+          <div class="case-flow" aria-label="核心工作流">
+            <span>JumpServer 鉴权</span>
+            <i>→</i>
+            <span>计划 / 预检</span>
+            <i>→</i>
+            <span>确认门槛</span>
+            <i>→</i>
+            <span>WebSocket 部署 &amp; SSE 审计</span>
+          </div>
+          <div class="case-metric">
+            <span class="metric-label">实测成果</span>
+            <strong>落地受控中间件部署、Consul 批量注册与脱敏操作审计（audit.jsonl）生产闭环</strong>
+          </div>
+          <div class="case-stack" aria-label="涉及技术栈">
+            <span>Go / WebSocket / SSE</span>
+            <span>JumpServer API</span>
+            <span>Chrome Extension</span>
+            <span>Consul / Kafka / 模板校验</span>
+          </div>
+        </article>
+
+        <article class="bento-card case-card" data-stagger-item data-spotlight data-tilt>
+          <div class="case-head">
+            <span class="case-index">03 / OVERSEAS DELIVERY</span>
+            <span class="case-badge">海外交付与排障</span>
+          </div>
+          <h3>海外多地区游戏环境交付与发布排障</h3>
+          <p class="case-desc">支撑东南亚、欧美、港台等海外游戏环境搭建与上线，部署配置 Nginx/WSS、Nacos、ZooKeeper、Redis、ES 及 DNS/LB/CDN/对象存储权限；覆盖热更新版本不一致定位、构建上传异常、主机重启中间件恢复、云数据库热迁协同及镜像残留批量清理。</p>
+          <div class="case-metric">
+            <span class="metric-label">实测成果</span>
+            <strong>多次完成海外多地区业务组件调试交付与发布链路验证，沉淀标准化排障与恢复流程</strong>
+          </div>
+          <div class="case-stack" aria-label="涉及技术栈">
+            <span>BytePlus / 华为云 / 腾讯云</span>
+            <span>Nginx / Nacos / ZK / Redis</span>
+            <span>DNS / LB / CDN</span>
+            <span>热更新与生产排障</span>
+          </div>
+        </article>
+
+        <article class="bento-card case-card" data-stagger-item data-spotlight data-tilt>
+          <div class="case-head">
+            <span class="case-index">04 / SCALE &amp; LIFECYCLE</span>
+            <span class="case-badge">批量纳管与成本治理</span>
+          </div>
+          <h3>大规模主机监控接入与合服资源批量治理</h3>
+          <p class="case-desc">面向海量游戏区服与中间件节点，执行 Zabbix 与 JumpServer 批量纳管、VictoriaMetrics 端口监控与 Prometheus/Grafana 看板建设；针对合服及停运周期建立应用卸载、资产台账清理、云主机批量退订与待用资源池分类复用流程。</p>
+          <div class="case-metric">
+            <span class="metric-label">实测成果</span>
+            <strong>单批处理 575 台合服主机（487 退订 + 88 待用）、单批 411 台入监控/堡垒机、300 台入发布平台</strong>
+          </div>
+          <div class="case-stack" aria-label="涉及技术栈">
+            <span>Zabbix / JumpServer</span>
+            <span>VictoriaMetrics / Grafana</span>
+            <span>多云资源池治理</span>
+            <span>Ansible / Shell 批量核验</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="section-footnote" data-reveal>* 主机规模均为单批次实际操作记录，不作跨批次叠加；涉及内部项目与业务标识均已脱敏。</p>
+    </section>
+
+    <section id="skills" class="section skills-section" aria-labelledby="skills-title">
+      <div class="section-top" data-reveal>
+        <div>
+          <div class="section-label">03 / SKILLS</div>
+          <h2 id="skills-title">技术栈<span class="text-accent">矩阵</span></h2>
+        </div>
+        <div class="skills-legend" aria-label="熟练度分层说明">
+          <span class="legend-item"><i class="legend-dot legend-dot--core" aria-hidden="true"></i>高频主战</span>
+          <span class="legend-item"><i class="legend-dot legend-dot--secondary" aria-hidden="true"></i>日常维护 / 局部实践</span>
+        </div>
+      </div>
+
+      <div class="skills-grid" data-stagger>
+        <article class="bento-card skill-card" data-stagger-item data-spotlight data-tilt>
+          <div class="card-kicker">
+            <span>01 / CLOUD &amp; INFRA</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+            </svg>
+          </div>
+          <h3>多云与基础设施</h3>
+          <div class="skill-group">
+            <span class="skill-group-label">高频主战</span>
+            <div class="skill-tags">
+              <span class="skill-tag skill-tag--core">火山引擎 / 火山国际（BytePlus）</span>
+              <span class="skill-tag skill-tag--core">华为云</span>
+              <span class="skill-tag skill-tag--core">腾讯云</span>
+              <span class="skill-tag skill-tag--core">阿里云</span>
+              <span class="skill-tag skill-tag--core">Linux</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skill-group-label">历史实践</span>
+            <div class="skill-tags">
+              <span class="skill-tag skill-tag--secondary">AWS</span>
+              <span class="skill-tag skill-tag--secondary">UCloud</span>
+              <span class="skill-tag skill-tag--secondary">VMware ESXi</span>
+              <span class="skill-tag skill-tag--secondary">机房规划与 HPC 刀片集群</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card skill-card" data-stagger-item data-spotlight data-tilt>
+          <div class="card-kicker">
+            <span>02 / GATEWAY &amp; MIDDLEWARE</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <h3>接入层与中间件</h3>
+          <div class="skill-group">
+            <span class="skill-group-label">高频主战</span>
+            <div class="skill-tags">
+              <span class="skill-tag skill-tag--core">Nginx（转发/长连接/WSS）</span>
+              <span class="skill-tag skill-tag--core">DNS / LB / SSL / CDN / 对象存储</span>
+              <span class="skill-tag skill-tag--core">Nacos</span>
+              <span class="skill-tag skill-tag--core">ZooKeeper</span>
+              <span class="skill-tag skill-tag--core">Redis</span>
+              <span class="skill-tag skill-tag--core">Elasticsearch / ELK</span>
+              <span class="skill-tag skill-tag--core">Logstash</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skill-group-label">日常维护 / 历史</span>
+            <div class="skill-tags">
+              <span class="skill-tag skill-tag--secondary">MySQL</span>
+              <span class="skill-tag skill-tag--secondary">MongoDB</span>
+              <span class="skill-tag skill-tag--secondary">Kafka</span>
+              <span class="skill-tag skill-tag--secondary">Kong</span>
+              <span class="skill-tag skill-tag--secondary">Hadoop / HDFS</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card skill-card" data-stagger-item data-spotlight data-tilt>
+          <div class="card-kicker">
+            <span>03 / OBSERVABILITY &amp; ACCESS</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <h3>监控与访问管理</h3>
+          <div class="skill-group">
+            <span class="skill-group-label">高频主战</span>
+            <div class="skill-tags">
+              <span class="skill-tag skill-tag--core">Zabbix</span>
+              <span class="skill-tag skill-tag--core">JumpServer 堡垒机</span>
+              <span class="skill-tag skill-tag--core">VictoriaMetrics</span>
+              <span class="skill-tag skill-tag--core">Prometheus</span>
+              <span class="skill-tag skill-tag--core">Grafana</span>
+              <span class="skill-tag skill-tag--core">Consul</span>
+              <span class="skill-tag skill-tag--core">Filebeat</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skill-group-label">历史实践</span>
+            <div class="skill-tags">
+              <span class="skill-tag skill-tag--secondary">Loki</span>
+              <span class="skill-tag skill-tag--secondary">SkyWalking</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card skill-card" data-stagger-item data-spotlight data-tilt>
+          <div class="card-kicker">
+            <span>04 / AI &amp; ENGINEERING</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </div>
+          <h3>AI 工程、开发与自动化</h3>
+          <div class="skill-group">
+            <span class="skill-group-label">高频主战</span>
+            <div class="skill-tags">
+              <span class="skill-tag skill-tag--core">Python / FastAPI</span>
+              <span class="skill-tag skill-tag--core">Go（HTTP / WebSocket / SSE）</span>
+              <span class="skill-tag skill-tag--core">AI 辅助定位与 Agent 工作流</span>
+              <span class="skill-tag skill-tag--core">Shell / Ansible（JumpServer）</span>
+              <span class="skill-tag skill-tag--core">既有 DevOps 平台发布配置</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="skill-group-label">实践拓展 / 局部实践</span>
+            <div class="skill-tags">
+              <span class="skill-tag skill-tag--secondary">AI 服务部署与升级维护</span>
+              <span class="skill-tag skill-tag--secondary">Chrome 扩展开发</span>
+              <span class="skill-tag skill-tag--secondary">AI 多模态视觉工作流</span>
+              <span class="skill-tag skill-tag--secondary">Kubernetes / Docker / Jenkins</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section experience" aria-labelledby="experience-title">
+      <div class="section-top" data-reveal>
+        <div>
+          <div class="section-label">04 / EXPERIENCE</div>
+          <h2 id="experience-title">职业经历与<span class="text-accent">教育背景</span></h2>
+        </div>
+        <span class="tenure-pill">2013 — 至今 · 12 年一线运维演进</span>
+      </div>
+
+      <p class="experience-intro" data-reveal>从 IT 支持与物理机房起步，历经 Linux/HPC 集群、大数据平台与公有云自动化，2021 年起专注国内外游戏业务运维，形成扎实的多云交付、监控接入与资源治理能力。</p>
+
+      <ol class="career-timeline" aria-label="工作经历时间线" data-stagger data-timeline>
+        <li class="is-current" data-stagger-item>
+          <div class="timeline-rail" aria-hidden="true">
+            <span class="timeline-dot"></span>
+          </div>
+          <div class="bento-card timeline-card" data-spotlight>
+            <div class="timeline-head">
+              <h3>一家苏州游戏科技公司 · 游戏业务运维</h3>
+              <span class="current-badge">近 5 年</span>
+              <span class="career-date">2021 — 至今</span>
+            </div>
+            <p>负责国内外（东南亚、欧美、港台）游戏环境搭建交付、版本发布与热更新验证、开合服及云资源批量回收复用；落地大规模 Zabbix/JumpServer/VictoriaMetrics 监控纳管；自研并上线 RCA 故障定位工作台（Python/FastAPI）与 AIOps 受控自动化部署控制台（Go + JumpServer），并参与 AI 服务部署升级维护。</p>
+          </div>
+        </li>
+
+        <li data-stagger-item>
+          <div class="timeline-rail" aria-hidden="true">
+            <span class="timeline-dot"></span>
+          </div>
+          <div class="bento-card timeline-card" data-spotlight>
+            <div class="timeline-head">
+              <h3>一家苏州软件科技公司 · 运维工程师</h3>
+              <span class="career-date">2018.04 — 2020.12</span>
+            </div>
+            <p>基于 Jenkins 与 Shell/Python 脚本推进业务持续构建与发布，负责公有云资源、数据库、缓存与消息队列的日常维护，配置并维护监控告警、集中日志（ELK/Loki）及 SkyWalking 链路跟踪体系。</p>
+          </div>
+        </li>
+
+        <li data-stagger-item>
+          <div class="timeline-rail" aria-hidden="true">
+            <span class="timeline-dot"></span>
+          </div>
+          <div class="bento-card timeline-card" data-spotlight>
+            <div class="timeline-head">
+              <h3>一家苏州互联网软件公司 · 运维工程师</h3>
+              <span class="career-date">2016.10 — 2018.03</span>
+            </div>
+            <p>维护 Hadoop/HDFS 大数据生态、虚拟化平台及阿里云环境，负责数据同步与定时备份策略；通过 Docker 容器化部署内部工具，建设并维护集中日志与 Zabbix 监控告警。</p>
+          </div>
+        </li>
+
+        <li data-stagger-item>
+          <div class="timeline-rail" aria-hidden="true">
+            <span class="timeline-dot"></span>
+          </div>
+          <div class="bento-card timeline-card" data-spotlight>
+            <div class="timeline-head">
+              <h3>一家苏州生物医药公司 · Linux 系统管理员</h3>
+              <span class="career-date">2014.10 — 2016.06</span>
+            </div>
+            <p>参与物理机房规划与基础设施建设，维护 Linux 服务器、HPC 高性能计算刀片集群、存储与备份设备，管理科研内部服务与数据安全备份，编写 Shell 脚本完成日常巡检与自动化维护。</p>
+          </div>
+        </li>
+
+        <li data-stagger-item>
+          <div class="timeline-rail" aria-hidden="true">
+            <span class="timeline-dot"></span>
+          </div>
+          <div class="bento-card timeline-card" data-spotlight>
+            <div class="timeline-head">
+              <h3>一家苏州教育培训公司 · IT</h3>
+              <span class="career-date">2013.06 — 2014.04</span>
+            </div>
+            <p>负责日常软硬件故障排查、基础服务器与局域网维护、域账户权限管理及办公设备资产维护，夯实一线系统与网络排障基础。</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="sub-block education-block">
+        <div class="sub-block-head" data-reveal>
+          <div class="section-label">EDUCATION</div>
+          <h3 class="career-current-heading">教育背景</h3>
+        </div>
+        <div class="education-grid" aria-label="教育背景" data-stagger>
+          <article class="bento-card education-card" data-stagger-item data-spotlight>
+            <div class="education-head">
+              <h4>苏州大学</h4>
+              <span class="career-date">2018.03 — 2020.06</span>
+            </div>
+            <p class="education-meta">
+              <span class="education-degree">本科</span>
+              <span>计算机科学技术</span>
+            </p>
+          </article>
+
+          <article class="bento-card education-card" data-stagger-item data-spotlight>
+            <div class="education-head">
+              <h4>北京财贸职业学院</h4>
+              <span class="career-date">2010.09 — 2013.06</span>
+            </div>
+            <p class="education-meta">
+              <span class="education-degree">专科</span>
+              <span>计算机网络技术</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="contact-shell" data-reveal>
+        <div class="contact-heading">
+          <div>
+            <div class="section-label">05 / CONTACT</div>
+            <h2 id="contact-title">联系与<span class="text-accent">个人主页</span></h2>
+          </div>
+          <p>欢迎就多云运维、AI 工具链、自动化工作流与创意实践交流探讨。</p>
+        </div>
+
+        <div class="bento-card contact-hiring" data-spotlight>
+          <div class="contact-hiring-copy">
+            <div class="contact-hiring-kicker">DIRECT CONTACT</div>
+            <h3>技术交流与合作联系</h3>
+            <p>坐标苏州，专注多云与游戏业务运维、AI 辅助自动化实践及个人创意工具探索，欢迎通过邮件或下方平台交流。</p>
+            <div class="contact-direct-email">
+              <span class="email-label">联系邮箱</span>
+              <a class="email-link" href="mailto:zhuw0312@163.com">zhuw0312@163.com</a>
+              <button type="button" class="btn-copy-email" data-copy-email="zhuw0312@163.com" aria-label="复制联系邮箱">
+                <svg class="copy-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="copy-text">复制邮箱</span>
+              </button>
+              <span class="sr-only" id="copy-email-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="contact-hiring-action">
+            <button type="button" class="btn-primary" data-print-resume data-magnetic>
+              <span>打印 / 导出 PDF 简介</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="contact-sublabel">社交主页与 AI 视觉实验</div>
+
+        <div class="contact-platforms" data-stagger>
+          <a
+            class="bento-card platform-card"
+            href="https://x.com/Truman511"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-stagger-item
+            data-spotlight
+            data-tilt
+          >
+            <div class="platform-top">
+              <span class="platform-index">01 / X</span>
+              <span class="platform-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>X / Twitter</h3>
+            <p class="platform-account">@Truman511</p>
+            <p class="platform-detail">技术动态、AI 工具链观察与私信联系</p>
+            <span class="platform-cta">访问主页 <span class="cta-arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a
+            class="bento-card platform-card"
+            href="https://www.xiaohongshu.com/user/profile/5754ecb55e87e76cda93908a"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-stagger-item
+            data-spotlight
+            data-tilt
+          >
+            <div class="platform-top">
+              <span class="platform-index">02 / XIAOHONGSHU</span>
+              <span class="platform-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>小红书 · AI 视觉实验</h3>
+            <p class="platform-account">多模态图像生成工作流</p>
+            <p class="platform-detail">业余 AI 提示词、视觉风格化与内容工作流记录</p>
+            <span class="platform-cta">访问主页 <span class="cta-arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a
+            class="bento-card platform-card"
+            href="https://www.douyin.com/user/MS4wLjABAAAArCPVlgDBf85-q7vwOHCP_VqxrN6hlAm3ehcR6ejhlRAbiWwWROT0EcCZYOJ_ObtX"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-stagger-item
+            data-spotlight
+            data-tilt
+          >
+            <div class="platform-top">
+              <span class="platform-index">03 / DOUYIN</span>
+              <span class="platform-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>抖音 · AI 影像实验</h3>
+            <p class="platform-account">truman_taurus</p>
+            <p class="platform-detail">业余 AI 视频生成与多模态自动化创作记录</p>
+            <span class="platform-cta">访问主页 <span class="cta-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+
+        <div class="contact-bottom">
+          <span>冻骑驴 · 运维工程师 / AI 应用与自动化</span>
+          <span>邮箱：zhuw0312@163.com · 苏州</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <span>© <span id="year">2026</span> 冻骑驴</span>
+    <a href="#top">回到顶部 ↑</a>
+    <span>稳定交付基础设施，用 AI 扩展边界、放大创意。</span>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" title="回到顶部">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+</body>
+</html>
